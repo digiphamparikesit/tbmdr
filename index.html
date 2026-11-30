@@ -5,35 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TBMDR System</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- WAJIB: config.js digenerate oleh GitHub Actions -->
+<script src="config.js"></script>
 <style>
   :root { --primary:#1a73e8; --bg:#f5f7fb; --border:#dadce0; --text:#202124; --sidebar-bg:#202124; --sidebar-text:#e8eaed; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family:'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); display: flex; min-height: 100vh; }
-  
-  /* === SIDEBAR STICKY === */
-  .sidebar { 
-    width: 260px; 
-    background: var(--sidebar-bg); 
-    color: var(--sidebar-text); 
-    padding: 20px 0; 
-    display: flex; 
-    flex-direction: column; 
-    height: 100vh; 
-    position: sticky; 
-    top: 0; 
-    overflow-y: auto; 
-  }
+
+  .sidebar { width: 260px; background: var(--sidebar-bg); color: var(--sidebar-text); padding: 20px 0;
+    display: flex; flex-direction: column; height: 100vh; position: sticky; top: 0; overflow-y: auto; }
   .sidebar h2 { font-size: 18px; text-align: center; margin-bottom: 20px; color: #fff; border-bottom: 1px solid #3c4043; padding-bottom: 15px; }
   .sidebar a { padding: 15px 20px; text-decoration: none; color: var(--sidebar-text); font-size: 14px; cursor: pointer; display: block; transition: 0.2s; }
   .sidebar a:hover, .sidebar a.active { background: #3c4043; color: #fff; border-left: 4px solid var(--primary); }
-  
-  /* === MAIN CONTENT === */
+
   .main-content { flex: 1; padding: 20px; height: 100vh; overflow-y: auto; }
   .container { max-width: 100%; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 32px; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   .sub { color: #5f6368; font-size: 14px; margin-bottom: 24px; }
-  
-  /* === FORM STYLES === */
+
   fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 20px; }
   legend { font-weight: 600; padding: 0 6px; color: var(--primary); }
   label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
@@ -49,22 +38,9 @@
   .msg { padding: 12px; border-radius: 6px; margin-top: 16px; font-size: 14px; display: none; }
   .msg.ok { background: #e6f4ea; color: #137333; display: block; }
   .msg.err { background: #fce8e6; color: #c5221f; display: block; }
-  
-  /* === DASHBOARD STYLES === */
-  .filter-bar { 
-    display: flex; 
-    gap: 12px; 
-    margin-bottom: 20px; 
-    align-items: flex-end; 
-    background: #fff; 
-    padding: 16px; 
-    border-radius: 8px; 
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
-    position: sticky; 
-    top: 0; 
-    z-index: 10; 
-    border: 1px solid var(--border);
-  }
+
+  .filter-bar { display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-end; background: #fff; padding: 16px;
+    border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 10; border: 1px solid var(--border); }
   .filter-bar > div { flex: 1; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
@@ -72,24 +48,19 @@
   tr:hover { background: #f1f3f4; }
   .btn-pdf { background: #e6f4ea; color: #137333; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 12px; display:inline-block; }
   .btn-refresh { background: #34a853; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-  
-  /* === PAGINATION STYLES === */
-  .pagination-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 20px;
-    padding: 10px;
-    background: #fff;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
+  .btn-test { background: #fef7e0; color: #b06000; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+  .banner { display:none; background:#fce8e6; color:#c5221f; border:1px solid #f5c6c2; padding:14px 16px;
+            border-radius:8px; margin-bottom:18px; font-size:14px; line-height:1.55; }
+  .banner b { display:block; margin-bottom:6px; }
+  .banner code { background:#fff; padding:1px 5px; border-radius:3px; font-size:12px; }
+
+  .pagination-container { display: flex; justify-content: space-between; align-items: center; margin-top: 20px;
+    padding: 10px; background: #fff; border-radius: 8px; border: 1px solid var(--border); }
   .pagination-info { font-size: 14px; color: #5f6368; }
   .pagination-buttons { display: flex; gap: 8px; }
-  .pagination-buttons button {
-    padding: 8px 16px; border: 1px solid var(--border); background: #fff;
-    cursor: pointer; border-radius: 4px; font-weight: 600; color: var(--text);
-  }
+  .pagination-buttons button { padding: 8px 16px; border: 1px solid var(--border); background: #fff;
+    cursor: pointer; border-radius: 4px; font-weight: 600; color: var(--text); }
   .pagination-buttons button:hover:not(:disabled) { background: #f1f3f4; }
   .pagination-buttons button:disabled { background: #f8f9fa; color: #ccc; cursor: not-allowed; }
 
@@ -106,16 +77,17 @@
 </head>
 <body>
 
-<!-- SIDEBAR -->
 <div class="sidebar">
   <h2>TBMDR System</h2>
   <a id="nav-form" class="active" onclick="switchTab('form')">📝 Input Surat</a>
   <a id="nav-dash" onclick="switchTab('dash')">📊 Dashboard Data</a>
 </div>
 
-<!-- MAIN CONTENT -->
 <div class="main-content">
-  
+
+  <!-- BANNER ERROR GLOBAL -->
+  <div id="globalErr" class="banner"></div>
+
   <!-- TAB FORM INPUT -->
   <div id="tab-form" class="container">
     <h1>Form Surat TBMDR</h1>
@@ -169,6 +141,7 @@
         <legend>Daftar Obat</legend>
         <div id="obatContainer"></div>
         <button type="button" class="btn-add" id="btnAdd">+ Tambah Obat</button>
+        <datalist id="list-obat"></datalist>
       </fieldset>
 
       <button type="submit" class="submit" id="btnSubmit">Kirim &amp; Proses AutoCrat</button>
@@ -185,23 +158,14 @@
       <canvas id="grafikTbmdr" style="max-height: 300px;"></canvas>
     </div>
 
-    <!-- Filter Bar Sticky -->
     <div class="filter-bar">
       <div>
         <label>Filter Tahun</label>
-        <select id="filterTahun">
-          <option value="">Semua Tahun</option>
-          <option value="2026">2026</option>
-          <option value="2025">2025</option>
-          <option value="2024">2024</option>
-          <option value="2023">2023</option>
-        </select>
+        <select id="filterTahun"><option value="">Semua Tahun</option></select>
       </div>
       <div>
         <label>Filter Puskesmas</label>
-        <select id="filterPkm">
-          <option value="">Semua Puskesmas</option>
-        </select>
+        <select id="filterPkm"><option value="">Semua Puskesmas</option></select>
       </div>
       <div>
         <label>Dari Tanggal</label>
@@ -211,23 +175,16 @@
         <label>Sampai Tanggal</label>
         <input type="date" id="filterSelesai">
       </div>
-      <div>
-        <button class="submit" style="padding:10px;" onclick="applyFilter()">Terapkan Filter</button>
-      </div>
-      <div>
-        <button class="btn-refresh" onclick="loadDashboard()">🔄 Refresh Data</button>
-      </div>
+      <div><button class="submit" style="padding:10px;" onclick="applyFilter()">Terapkan Filter</button></div>
+      <div><button class="btn-refresh" onclick="loadDashboard(true)">🔄 Refresh</button></div>
+      <div><button class="btn-test" onclick="testConnection()">🩺 Tes Koneksi</button></div>
     </div>
 
     <table>
       <thead>
         <tr>
-          <th>No Surat</th>
-          <th>Tanggal</th>
-          <th>Pasien</th>
-          <th>Puskesmas</th>
-          <th>Tipe Paket</th>
-          <th>Aksi</th>
+          <th>No Surat</th><th>Tanggal</th><th>Pasien</th>
+          <th>Puskesmas</th><th>Tipe Paket</th><th>Aksi</th>
         </tr>
       </thead>
       <tbody id="dashBody">
@@ -235,7 +192,6 @@
       </tbody>
     </table>
 
-    <!-- Pagination Controls -->
     <div class="pagination-container">
       <div class="pagination-info" id="paginationInfo"></div>
       <div class="pagination-buttons">
@@ -249,50 +205,130 @@
 
 <script>
 // ============================================================
-// KONFIGURASI
+// KONFIGURASI — diambil dari config.js (hasil GitHub Actions)
 // ============================================================
-const API_URL    = 'https://script.google.com/macros/s/AKfycbytkxqUNJUYVAe9Gj5su-gC4KL8KuG8HqmzT6MW7o94lrzylz0TqdqVrgcRl_pNbpAI/exec';
-const SECRET_KEY = 'eC5XHr4fWth3y6IowWrtBW9ypnQQMZQaeY9rNu063ZDj0y3y';
+const CFG        = window.TBMDR_CONFIG || {};
+const API_URL    = String(CFG.API_URL    || '').trim();
+const SECRET_KEY = String(CFG.SECRET_KEY || '').trim();
 
-let masterObat = []; 
-let myChart = null; 
+const NAMA_BULAN = { januari:0, februari:1, maret:2, april:3, mei:4, juni:5,
+                     juli:6, agustus:7, september:8, oktober:9, november:10, desember:11 };
+
+let masterObat = [];
+let myChart = null;
 let allDashboardData = [];
 let currentPage = 1;
 const rowsPerPage = 10;
 
 // ============================================================
-// TAB SWITCHING & INIT
+// HELPER: FETCH DENGAN DIAGNOSTIK
+// ============================================================
+function showGlobalError(judul, detail) {
+  const el = document.getElementById('globalErr');
+  el.style.display = 'block';
+  el.innerHTML = `<b>⚠️ ${judul}</b>${detail}`;
+}
+function hideGlobalError() {
+  document.getElementById('globalErr').style.display = 'none';
+}
+
+async function apiRequest(action, { method = 'GET', body = null, query = '', timeout = 25000 } = {}) {
+  if (!API_URL || API_URL.indexOf('/exec') === -1) {
+    throw new Error('API_URL tidak valid. File config.js tidak termuat atau secret TBMDR_API_URL belum diisi (harus berakhiran /exec).');
+  }
+
+  const url = API_URL + '?action=' + encodeURIComponent(action) + (query ? '&' + query : '');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+
+  let res;
+  try {
+    const init = { method, signal: ctrl.signal, cache: 'no-store', redirect: 'follow' };
+    if (body) {
+      // text/plain = "simple request" → TIDAK memicu preflight OPTIONS
+      // (Apps Script tidak punya doOptions, jadi jangan pakai application/json)
+      init.headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+      init.body = JSON.stringify(body);
+    }
+    res = await fetch(url, init);
+  } catch (e) {
+    clearTimeout(timer);
+    if (e.name === 'AbortError') {
+      throw new Error(`Timeout ${timeout / 1000}s — Apps Script tidak merespons.`);
+    }
+    throw new Error(
+      'Koneksi ke Apps Script gagal (CORS/jaringan). Periksa:\n' +
+      '1) Deploy → Manage deployments → Who has access = ANYONE, Execute as = ME.\n' +
+      '2) URL berakhiran /exec dari deployment TERBARU (bukan /dev).\n' +
+      '3) Extension pemblokir (adblock/privacy) tidak memblokir script.google.com.\n' +
+      '4) Coba buka URL API di Incognito — kalau muncul halaman login Google, berarti poin 1.'
+    );
+  }
+  clearTimeout(timer);
+
+  const text = await res.text();
+
+  if (!res.ok) {
+    throw new Error('HTTP ' + res.status + ' — ' + text.slice(0, 200).replace(/\s+/g, ' '));
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    // Respons HTML = halaman login Google atau error Apps Script
+    throw new Error('Respons bukan JSON. Kemungkinan halaman login Google / Apps Script error: '
+      + text.slice(0, 200).replace(/\s+/g, ' '));
+  }
+}
+
+async function testConnection() {
+  try {
+    const d = await apiRequest('ping', { timeout: 10000 });
+    alert('✅ Koneksi OK.\nRespons: ' + JSON.stringify(d).slice(0, 300));
+    hideGlobalError();
+  } catch (e) {
+    alert('❌ ' + e.message);
+    showGlobalError('Tes koneksi gagal', '<pre style="white-space:pre-wrap;margin-top:8px;">'
+      + e.message + '</pre>');
+  }
+}
+
+// ============================================================
+// TAB SWITCHING
 // ============================================================
 function switchTab(tab) {
   document.getElementById('tab-form').style.display = tab === 'form' ? 'block' : 'none';
   document.getElementById('tab-dash').style.display = tab === 'dash' ? 'block' : 'none';
-  
   document.getElementById('nav-form').className = tab === 'form' ? 'active' : '';
   document.getElementById('nav-dash').className = tab === 'dash' ? 'active' : '';
 
-  if (tab === 'dash') loadDashboard();
+  if (tab === 'dash' && allDashboardData.length === 0) loadDashboard();
 }
 
 // ============================================================
-// AMBIL DATA MASTER
+// MASTER DATA
 // ============================================================
 async function loadMasterData() {
   try {
-    const res = await fetch(API_URL + '?action=master');
-    const data = await res.json();
-    
+    const data = await apiRequest('master');
+    hideGlobalError();
+
     const listPkm = document.getElementById('list-puskesmas');
-    if (listPkm) listPkm.innerHTML = data.puskesmas.map(p => `<option value="${p}">`).join('');
-    
+    if (listPkm) listPkm.innerHTML = (data.puskesmas || []).map(p => `<option value="${p}">`).join('');
+
     masterObat = data.obat || [];
-    
+
+    // Isi datalist obat langsung (tidak pakai MutationObserver lagi)
+    const listObat = document.getElementById('list-obat');
+    if (listObat) listObat.innerHTML = masterObat.map(o => `<option value="${o}">`).join('');
+
     const filterPkm = document.getElementById('filterPkm');
     if (filterPkm) {
-      filterPkm.innerHTML = '<option value="">Semua Puskesmas</option>' + 
-        data.puskesmas.map(p => `<option value="${p}">${p}</option>`).join('');
+      filterPkm.innerHTML = '<option value="">Semua Puskesmas</option>' +
+        (data.puskesmas || []).map(p => `<option value="${p}">${p}</option>`).join('');
     }
   } catch (e) {
-    console.error('Gagal load master data', e);
+    console.error('Gagal load master data:', e);
+    showGlobalError('Gagal memuat data master (puskesmas & obat)', '<pre style="white-space:pre-wrap;margin-top:8px;">' + e.message + '</pre>');
   }
 }
 
@@ -300,15 +336,10 @@ async function loadNextNomor() {
   const inputNomor = document.getElementById('inputNomor');
   inputNomor.placeholder = 'Memuat...';
   try {
-    const res = await fetch(API_URL + '?action=next_nomor');
-    const data = await res.json();
-    
-    if (data && data.next) {
-      inputNomor.value = data.next;
-    } else {
-      inputNomor.value = '001'; 
-    }
+    const data = await apiRequest('next_nomor', { timeout: 15000 });
+    inputNomor.value = (data && data.next) ? data.next : '001';
   } catch (e) {
+    console.error('Gagal ambil nomor surat:', e);
     inputNomor.value = '001';
   }
 }
@@ -334,7 +365,7 @@ function buatBarisObat(nama = '', jumlah = '') {
 
 function renumber() {
   [...container.children].forEach((row, i) => {
-    row.querySelector('.obat-nama').placeholder = 'Nama obat ke-' + (i+1);
+    row.querySelector('.obat-nama').placeholder = 'Nama obat ke-' + (i + 1);
   });
 }
 
@@ -351,12 +382,9 @@ document.getElementById('btnAdd').onclick = () => {
   buatBarisObat();
 };
 
-// Inisialisasi awal
 buatBarisObat(); buatBarisObat();
-loadMasterData();
-loadNextNomor();
 
-// Submit Form
+// Submit
 document.getElementById('formTbmdr').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = document.getElementById('btnSubmit');
@@ -385,30 +413,22 @@ document.getElementById('formTbmdr').addEventListener('submit', async (e) => {
   btn.disabled = true; btn.textContent = 'Mengirim...';
 
   try {
-    const res  = await fetch(API_URL, {
-      method: 'POST',
-      mode: 'cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(data)
-    });
-    const json = await res.json();
+    const json = await apiRequest('', { method: 'POST', body: data, timeout: 60000 });
 
     if (json.success) {
       msg.className = 'msg ok';
-      msg.innerHTML = `✅ Tersimpan di <b>${json.sheet}</b> baris ${json.row}.<br><em>(AutoCrat sedang memproses PDF di latar belakang)</em>`;
-      
+      msg.innerHTML = `✅ Tersimpan di <b>${json.sheet}</b> baris ${json.row}.<br><em>(PDF sedang diproses di latar belakang — cek Dashboard beberapa saat lagi)</em>`;
+
       e.target.reset();
       container.innerHTML = ''; buatBarisObat(); buatBarisObat();
-      loadMasterData(); 
-      
-      setTimeout(() => {
-        loadNextNomor();
-      }, 3000);
+      allDashboardData = [];              // paksa dashboard reload
+      setTimeout(loadNextNomor, 3000);
     } else {
-      throw new Error(json.error || 'Gagal');
+      throw new Error(json.error || 'Gagal menyimpan');
     }
   } catch (err) {
     msg.className = 'msg err';
+    msg.style.whiteSpace = 'pre-wrap';
     msg.textContent = '❌ ' + err.message;
   } finally {
     btn.disabled = false; btn.textContent = 'Kirim & Proses AutoCrat';
@@ -416,55 +436,80 @@ document.getElementById('formTbmdr').addEventListener('submit', async (e) => {
 });
 
 // ============================================================
-// DASHBOARD LOGIC & GRAFIK & PAGINATION
+// DASHBOARD
 // ============================================================
-async function loadDashboard() {
+async function loadDashboard(force = false) {
   const tbody = document.getElementById('dashBody');
   tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Memuat data...</td></tr>';
-  
+
   try {
-    const res = await fetch(API_URL + '?action=dashboard&tahun='); // Ambil semua data dulu
-    allDashboardData = await res.json(); 
-    applyFilter(); // Terapkan filter awal
+    const data = await apiRequest('dashboard');
+    allDashboardData = Array.isArray(data) ? data : (data.data || []);
+    hideGlobalError();
+    buildFilterOptions();
+    applyFilter();
   } catch (e) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">Gagal memuat data: ${e.message}</td></tr>`;
+    console.error(e);
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#c5221f;font-weight:600;">
+        Gagal memuat data. Klik 🩺 Tes Koneksi untuk diagnosa.</td></tr>`;
+    showGlobalError('Gagal memuat data dashboard', '<pre style="white-space:pre-wrap;margin-top:8px;">' + e.message + '</pre>');
   }
 }
 
+function buildFilterOptions() {
+  // Tahun otomatis dari data
+  const tahunSet = [...new Set(allDashboardData.map(d => d.tahun).filter(Boolean))]
+                    .sort((a, b) => b - a);
+  const selTahun = document.getElementById('filterTahun');
+  const cur = selTahun.value;
+  selTahun.innerHTML = '<option value="">Semua Tahun</option>' +
+    tahunSet.map(t => `<option value="${t}">${t}</option>`).join('');
+  if (cur) selTahun.value = cur;
+}
+
+function parseTanggal(str) {
+  if (!str) return null;
+  const m = String(str).match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+  if (!m) return null;
+  const bln = NAMA_BULAN[m[2].toLowerCase()];
+  if (bln === undefined) return null;
+  return new Date(+m[3], bln, +m[1]);
+}
+
 function applyFilter() {
-  const thn = document.getElementById('filterTahun').value; 
-  const pkmSelected = document.getElementById('filterPkm').value;
-  
-  let filtered = allDashboardData;
-  
-  // 1. FILTER TAHUN
-  if (thn) {
-    filtered = filtered.filter(item => String(item.tahun) === String(thn));
+  const thn    = document.getElementById('filterTahun').value;
+  const pkm    = document.getElementById('filterPkm').value;
+  const mulai  = document.getElementById('filterMulai').value;
+  const selesai= document.getElementById('filterSelesai').value;
+
+  let filtered = allDashboardData.slice();
+
+  if (thn)  filtered = filtered.filter(i => String(i.tahun) === String(thn));
+  if (pkm)  filtered = filtered.filter(i => i.puskesmas === pkm);
+
+  // FILTER TANGGAL (sebelumnya tidak pernah dipakai!)
+  if (mulai || selesai) {
+    const d1 = mulai   ? new Date(mulai   + 'T00:00:00') : null;
+    const d2 = selesai ? new Date(selesai + 'T23:59:59') : null;
+    filtered = filtered.filter(i => {
+      const t = parseTanggal(i.tanggal);
+      if (!t) return false;
+      if (d1 && t < d1) return false;
+      if (d2 && t > d2) return false;
+      return true;
+    });
   }
 
-  // 2. FILTER PUSKESMAS
-  if (pkmSelected) {
-    filtered = filtered.filter(item => item.puskesmas === pkmSelected);
-  }
-
-  // 3. LOGIKA GRAFIK (Berdasarkan data yang sudah difilter)
-  const dataBulanan = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 
-  const blnMap = { 'Januari':0, 'Februari':1, 'Maret':2, 'April':3, 'Mei':4, 'Juni':5, 'Juli':6, 'Agustus':7, 'September':8, 'Oktober':9, 'November':10, 'Desember':11 };
-  
-  filtered.forEach(item => {
-    const parts = String(item.tanggal).split(' ');
-    for (let i = 0; i < parts.length; i++) {
-      if (blnMap[parts[i]] !== undefined) {
-        dataBulanan[blnMap[parts[i]]]++;
-        break;
-      }
-    }
+  // Grafik bulanan
+  const dataBulanan = new Array(12).fill(0);
+  filtered.forEach(i => {
+    const t = parseTanggal(i.tanggal);
+    if (t) dataBulanan[t.getMonth()]++;
   });
-
   gambarGrafik(dataBulanan);
 
   window.currentFilteredData = filtered;
-  currentPage = 1; 
+  currentPage = 1;
   renderTable();
 }
 
@@ -479,20 +524,20 @@ function renderTable() {
   }
 
   const startIndex = (currentPage - 1) * rowsPerPage;
-  const endIndex = Math.min(startIndex + rowsPerPage, filtered.length);
-  const pageData = filtered.slice(startIndex, endIndex);
+  const endIndex   = Math.min(startIndex + rowsPerPage, filtered.length);
+  const pageData   = filtered.slice(startIndex, endIndex);
 
   tbody.innerHTML = pageData.map(item => `
     <tr>
-      <td><b>${item.nomor}</b></td>
-      <td>${item.tanggal}</td>
-      <td>${item.pasien}</td>
-      <td>${item.puskesmas}</td>
-      <td>${item.sheet}</td>
+      <td><b>${item.nomor || '-'}</b></td>
+      <td>${item.tanggal || '-'}</td>
+      <td>${item.pasien || '-'}</td>
+      <td>${item.puskesmas || '-'}</td>
+      <td>${item.sheet || '-'}</td>
       <td>
-        ${item.pdfUrl && item.pdfUrl.trim() !== '' 
-          ? `<a href="${item.pdfUrl}" target="_blank" class="btn-pdf">Lihat PDF</a>` 
-          : `<span style="color:#f29900; font-size:12px; font-weight:bold;">⏳ AutoCrat memproses...</span>`}
+        ${item.pdfUrl && item.pdfUrl.trim() !== ''
+          ? `<a href="${item.pdfUrl}" target="_blank" rel="noopener" class="btn-pdf">Lihat PDF</a>`
+          : `<span style="color:#f29900; font-size:12px; font-weight:bold;">⏳ Memproses...</span>`}
       </td>
     </tr>
   `).join('');
@@ -504,18 +549,15 @@ function renderPagination(totalItems) {
   const info = document.getElementById('paginationInfo');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
-  
-  const totalPages = Math.ceil(totalItems / rowsPerPage);
-  
+
   if (totalItems === 0) {
-    info.textContent = "Tidak ada data";
-    btnPrev.disabled = true;
-    btnNext.disabled = true;
-    return;
+    info.textContent = 'Tidak ada data';
+    btnPrev.disabled = true; btnNext.disabled = true; return;
   }
 
-  info.textContent = `Menampilkan ${((currentPage - 1) * rowsPerPage) + 1} - ${Math.min(currentPage * rowsPerPage, totalItems)} dari ${totalItems} data (Halaman ${currentPage} dari ${totalPages})`;
-  
+  const totalPages = Math.ceil(totalItems / rowsPerPage);
+  info.textContent = `Menampilkan ${(currentPage - 1) * rowsPerPage + 1} - ${Math.min(currentPage * rowsPerPage, totalItems)} dari ${totalItems} data (Halaman ${currentPage} dari ${totalPages})`;
+
   btnPrev.disabled = currentPage === 1;
   btnNext.disabled = currentPage === totalPages;
 }
@@ -524,7 +566,6 @@ function changePage(direction) {
   const filtered = window.currentFilteredData || [];
   const totalPages = Math.ceil(filtered.length / rowsPerPage);
   const newPage = currentPage + direction;
-  
   if (newPage >= 1 && newPage <= totalPages) {
     currentPage = newPage;
     renderTable();
@@ -539,7 +580,7 @@ function gambarGrafik(dataArray) {
   myChart = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+      labels: ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
       datasets: [{
         label: 'Jumlah Surat TBMDR',
         data: dataArray,
@@ -549,7 +590,7 @@ function gambarGrafik(dataArray) {
         pointBackgroundColor: '#1a73e8',
         pointRadius: 4,
         fill: true,
-        tension: 0.3 
+        tension: 0.3
       }]
     },
     options: {
@@ -560,18 +601,22 @@ function gambarGrafik(dataArray) {
     }
   });
 }
-</script>
 
-<!-- Datalist untuk Obat -->
-<datalist id="list-obat"></datalist>
-<script>
-  const observer = new MutationObserver(() => {
-    const listObat = document.getElementById('list-obat');
-    if (masterObat.length > 0 && listObat.children.length !== masterObat.length) {
-      listObat.innerHTML = masterObat.map(o => `<option value="${o}">`).join('');
-    }
-  });
-  observer.observe(document.getElementById('obatContainer'), { childList: true });
+// ============================================================
+// BOOTSTRAP
+// ============================================================
+(function init() {
+  if (!API_URL) {
+    showGlobalError(
+      'Konfigurasi API_URL tidak ditemukan',
+      'File <code>config.js</code> tidak termuat atau secret <code>TBMDR_API_URL</code> belum diisi di GitHub. ' +
+      'Pastikan <code>&lt;script src="config.js"&gt;&lt;/script&gt;</code> ada di &lt;head&gt; dan workflow berjalan sukses.'
+    );
+    return;
+  }
+  loadMasterData();
+  loadNextNomor();
+})();
 </script>
 
 </body>
