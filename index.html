@@ -466,7 +466,21 @@ function buildFilterOptions() {
     tahunSet.map(t => `<option value="${t}">${t}</option>`).join('');
   if (cur) selTahun.value = cur;
 }
-
+// Tambahkan fungsi ini di atas fungsi parseTanggal
+function formatTanggalIndo(tglStr) {
+  if (!tglStr) return '-';
+  let s = String(tglStr);
+  
+  // Jika formatnya ISO (misal: 2026-11-29T16:00:00.000Z)
+  if (s.includes('T') && s.includes('Z')) {
+    const d = new Date(s);
+    // Ubah ke format Indonesia (contoh: 30 November 2026)
+    return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+  }
+  
+  // Jika sudah format teks biasa (misal: 09 November 2026), biarkan saja
+  return s;
+}
 function parseTanggal(str) {
   if (!str) return null;
   const m = String(str).match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
@@ -530,7 +544,7 @@ function renderTable() {
   tbody.innerHTML = pageData.map(item => `
     <tr>
       <td><b>${item.nomor || '-'}</b></td>
-      <td>${item.tanggal || '-'}</td>
+      <td>${formatTanggalIndo(item.tanggal)}</td>
       <td>${item.pasien || '-'}</td>
       <td>${item.puskesmas || '-'}</td>
       <td>${item.sheet || '-'}</td>
