@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,23 +20,31 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        
+
       - name: Generate config.js safely
         env:
           API_URL: ${{ secrets.TBMDR_API_URL }}
           SECRET_KEY: ${{ secrets.TBMDR_SECRET_KEY }}
         run: |
-          jq -n --arg url "$API_URL" --arg key "$SECRET_KEY" \
-            '{window: {TBMDR_CONFIG: {API_URL: $url, SECRET_KEY: $key}}}' > config.js
+          set -euo pipefail
+          # Validasi: URL harus berakhiran /exec
+          case "$API_URL" in
+            */exec) ;;
+            *) echo "::error::TBMDR_API_URL harus berakhiran /exec (bukan /dev). Nilai: $API_URL"; exit 1 ;;
+          esac
+          jq -n --arg url "$API_URL" --arg key "$SECRET_KEY" -r \
+            '"window.TBMDR_CONFIG = " + ({API_URL:$url, SECRET_KEY:$key} | tojson) + ";"' \
+            > config.js
+          echo "--- config.js ---"; cat config.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
-        
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
-          
+
   deploy:
     environment:
       name: github-pages
